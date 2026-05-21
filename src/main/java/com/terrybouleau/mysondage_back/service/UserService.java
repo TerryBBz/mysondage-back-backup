@@ -11,4 +11,5 @@ public interface UserService {
     void update(User user);
     Optional<User> findByEmail(String email);
     List<User> findAll();
+    User findById(Long id);
 }

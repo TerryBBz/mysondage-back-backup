@@ -1,0 +1,39 @@
+package com.terrybouleau.mysondage_back.controller;
+
+import com.terrybouleau.mysondage_back.model.Sondage;
+import com.terrybouleau.mysondage_back.service.SondageService;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.Optional;
+
+@RestController
+@RequestMapping("/api/sondages")
+public class SondageController {
+    private final SondageService service;
+
+    public SondageController(SondageService service) {
+        this.service = service;
+    }
+
+    @GetMapping
+    public List<Sondage> getSondages() {
+        return service.findAll();
+    }
+
+    @GetMapping("/{id}")
+    public Optional<Sondage> getById(@PathVariable Long id) {
+        return service.findById(id);
+
+    }
+
+    @PutMapping("/{id}")
+    public void update(@PathVariable Long id, @RequestBody Sondage sondage) {
+        service.update(sondage);
+    }
+
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable Long id) {
+        service.delete(service.findById(id).get());
+    }
+}

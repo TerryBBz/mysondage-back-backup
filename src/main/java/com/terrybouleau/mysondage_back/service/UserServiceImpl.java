@@ -43,4 +43,10 @@ public class UserServiceImpl implements UserService {
     public List<User> findAll() {
         return userRepository.findAll();
     }
+
+    @Override
+    public User findById(Long id) {
+      return userRepository.findById(id).orElse(null);
+    }
+
 }
