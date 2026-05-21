@@ -7,7 +7,7 @@ public class User {
     private String lastname;
     private String email;
     private String password;
-    @Enumerated(EnumType.STRING)
+    @ManyToOne(fetch = FetchType.LAZY)
     private Role role;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
