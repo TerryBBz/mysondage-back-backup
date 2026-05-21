@@ -1,0 +1,15 @@
+package com.terrybouleau.mysondage_back.service;
+
+import com.terrybouleau.mysondage_back.model.Sondage;
+
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
+
+public interface SondageService {
+    void create(Sondage sondage);
+    void delete(Sondage sondage);
+    List<Sondage> findAll();
+    Optional<Sondage> findById(Long id);
+    List<Sondage> findByCreationDate(LocalDateTime date);
+}
