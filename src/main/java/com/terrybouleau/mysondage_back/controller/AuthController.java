@@ -32,7 +32,6 @@ public class AuthController {
 
     @PostMapping("/register")
     public AuthResponse register(@RequestBody RegisterRequest request) {
-
         User user = new User(
                 request.getFirstName(),
                 request.getLastName(),
