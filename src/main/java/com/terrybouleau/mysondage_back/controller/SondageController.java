@@ -27,6 +27,11 @@ public class SondageController {
 
     }
 
+    @PostMapping
+    public void create(@RequestBody Sondage sondage) {
+        service.create(sondage);
+    }
+
     @PutMapping("/{id}")
     public void update(@PathVariable Long id, @RequestBody Sondage sondage) {
         service.update(sondage);

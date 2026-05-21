@@ -25,6 +25,11 @@ public class QuestionController {
         return questionService.findById(id);
     }
 
+    @PostMapping
+    public void create(@RequestBody Question question) {
+         questionService.create(question);
+   }
+
     @PutMapping("/{id}")
     public void update(@PathVariable Long id, @RequestBody Question question) {
         questionService.update(question);

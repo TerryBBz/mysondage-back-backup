@@ -1,4 +1,5 @@
 package com.terrybouleau.mysondage_back.model;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 @Entity
@@ -7,6 +8,7 @@ public class User {
     private String firstname;
     private String lastname;
     private String email;
+    @JsonIgnore
     private String password;
     @ManyToOne(fetch = FetchType.LAZY)
     private Role role;

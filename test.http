@@ -1,0 +1,72 @@
+### Register
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "firstName": "Terry",
+  "lastName": "BB",
+  "email": "terry@test.com",
+  "password": "password123"
+}
+
+### Login
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "terry@test.com",
+  "password": "password123"
+}
+
+### --- QUESTIONS (remplace eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ0ZXJyeUB0ZXN0LmNvbSIsImlhdCI6MTc3OTQwMTk3NywiZXhwIjoxNzc5NDg4Mzc3fQ.cnHpGcAwuw9VD9FsDokCKsnjZTh8eii4Z_5DTE-OrXKHUF2WmvLIv-rMg6-XRxhv par le JWT reçu au login) ---
+
+### Créer une question
+POST http://localhost:8080/api/questions
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ0ZXJyeUB0ZXN0LmNvbSIsImlhdCI6MTc3OTQwMTk3NywiZXhwIjoxNzc5NDg4Mzc3fQ.cnHpGcAwuw9VD9FsDokCKsnjZTh8eii4Z_5DTE-OrXKHUF2WmvLIv-rMg6-XRxhv
+
+{
+  "content": "Comment évaluez-vous l'ambiance dans l'équipe ?"
+}
+
+### Lister toutes les questions
+GET http://localhost:8080/api/questions
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ0ZXJyeUB0ZXN0LmNvbSIsImlhdCI6MTc3OTQwMTk3NywiZXhwIjoxNzc5NDg4Mzc3fQ.cnHpGcAwuw9VD9FsDokCKsnjZTh8eii4Z_5DTE-OrXKHUF2WmvLIv-rMg6-XRxhv
+
+### Récupérer une question par id
+GET http://localhost:8080/api/questions/1
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ0ZXJyeUB0ZXN0LmNvbSIsImlhdCI6MTc3OTQwMTk3NywiZXhwIjoxNzc5NDg4Mzc3fQ.cnHpGcAwuw9VD9FsDokCKsnjZTh8eii4Z_5DTE-OrXKHUF2WmvLIv-rMg6-XRxhv
+
+### Modifier une question
+PUT http://localhost:8080/api/questions/1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ0ZXJyeUB0ZXN0LmNvbSIsImlhdCI6MTc3OTQwMTk3NywiZXhwIjoxNzc5NDg4Mzc3fQ.cnHpGcAwuw9VD9FsDokCKsnjZTh8eii4Z_5DTE-OrXKHUF2WmvLIv-rMg6-XRxhv
+
+{
+  "id": 1,
+  "content": "Comment évaluez-vous la communication dans l'équipe ?"
+}
+
+### Supprimer une question
+DELETE http://localhost:8080/api/questions/1
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ0ZXJyeUB0ZXN0LmNvbSIsImlhdCI6MTc3OTQwMTk3NywiZXhwIjoxNzc5NDg4Mzc3fQ.cnHpGcAwuw9VD9FsDokCKsnjZTh8eii4Z_5DTE-OrXKHUF2WmvLIv-rMg6-XRxhv
+
+### --- SONDAGES ---
+
+### Lister tous les sondages
+GET http://localhost:8080/api/sondages
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ0ZXJyeUB0ZXN0LmNvbSIsImlhdCI6MTc3OTQwMTk3NywiZXhwIjoxNzc5NDg4Mzc3fQ.cnHpGcAwuw9VD9FsDokCKsnjZTh8eii4Z_5DTE-OrXKHUF2WmvLIv-rMg6-XRxhv
+
+### Récupérer un sondage par id
+GET http://localhost:8080/api/sondages/1
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ0ZXJyeUB0ZXN0LmNvbSIsImlhdCI6MTc3OTQwMTk3NywiZXhwIjoxNzc5NDg4Mzc3fQ.cnHpGcAwuw9VD9FsDokCKsnjZTh8eii4Z_5DTE-OrXKHUF2WmvLIv-rMg6-XRxhv
+
+### --- UTILISATEURS ---
+
+### Lister tous les utilisateurs
+GET http://localhost:8080/api/users
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ0ZXJyeUB0ZXN0LmNvbSIsImlhdCI6MTc3OTQwMTk3NywiZXhwIjoxNzc5NDg4Mzc3fQ.cnHpGcAwuw9VD9FsDokCKsnjZTh8eii4Z_5DTE-OrXKHUF2WmvLIv-rMg6-XRxhv
+
+### Récupérer un utilisateur par id
+GET http://localhost:8080/api/users/1
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ0ZXJyeUB0ZXN0LmNvbSIsImlhdCI6MTc3OTQwMTk3NywiZXhwIjoxNzc5NDg4Mzc3fQ.cnHpGcAwuw9VD9FsDokCKsnjZTh8eii4Z_5DTE-OrXKHUF2WmvLIv-rMg6-XRxhv
