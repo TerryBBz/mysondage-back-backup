@@ -25,6 +25,11 @@ public class QuestionServiceImpl implements QuestionService {
     }
 
     @Override
+    public void update(Question question) {
+        questionRepository.save(question);
+    }
+
+    @Override
     public Question findById(Long id) {
         return questionRepository.findById(id).get();
     }

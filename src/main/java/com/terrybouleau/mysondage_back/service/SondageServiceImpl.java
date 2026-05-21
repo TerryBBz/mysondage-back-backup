@@ -26,6 +26,11 @@ public class SondageServiceImpl implements SondageService {
     }
 
     @Override
+    public void update(Sondage sondage) {
+        sondageRepository.save(sondage);
+    }
+
+    @Override
     public List<Sondage> findAll() {
         return sondageRepository.findAll();
     }

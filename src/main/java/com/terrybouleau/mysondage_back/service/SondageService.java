@@ -9,6 +9,7 @@ import java.util.Optional;
 public interface SondageService {
     void create(Sondage sondage);
     void delete(Sondage sondage);
+    void update(Sondage sondage);
     List<Sondage> findAll();
     Optional<Sondage> findById(Long id);
     List<Sondage> findByCreationDate(LocalDateTime date);

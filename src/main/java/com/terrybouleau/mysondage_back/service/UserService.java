@@ -8,6 +8,7 @@ import java.util.Optional;
 public interface UserService {
     void delete(User user);
     void register(User user);
+    void update(User user);
     Optional<User> findByEmail(String email);
     List<User> findAll();
 }

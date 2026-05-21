@@ -9,6 +9,7 @@ import java.util.List;
 public interface QuestionService {
     void create(Question question);
     void delete(Question question);
+    void update(Question question);
     Question findById(Long id);
     List<Question> findAll();
     List<Question> findByCategory(Category category);
