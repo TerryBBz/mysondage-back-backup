@@ -9,14 +9,14 @@ public class Role {
     @Id
     @GeneratedValue
     private Long id;
-    String role;
+    String name;
 
     public Role() {
     }
 
     public Role(Long id, String role) {
         this.id = id;
-        this.role = role;
+        this.name = role;
     }
 
     public Long getId() {
@@ -27,11 +27,11 @@ public class Role {
         this.id = id;
     }
 
-    public String getRole() {
-        return role;
+    public String getName() {
+        return name;
     }
 
-    public void setRole(String role) {
-        this.role = role;
+    public void setName(String name) {
+        this.name = name;
     }
 }

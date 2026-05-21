@@ -2,6 +2,7 @@ package com.terrybouleau.mysondage_back.model;
 import jakarta.persistence.*;
 
 @Entity
+@Table(name = "users")
 public class User {
     private String firstname;
     private String lastname;
