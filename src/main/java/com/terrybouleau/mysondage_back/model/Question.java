@@ -9,6 +9,7 @@ public class Question {
     private Long id;
     private String content;
     @Enumerated(EnumType.STRING)
+    @ManyToOne(fetch = FetchType.LAZY)
     private Category category;
 
     // CONSTRUCTORS
