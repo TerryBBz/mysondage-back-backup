@@ -10,6 +10,7 @@ public interface SondageService {
     void create(Sondage sondage);
     void delete(Sondage sondage);
     void update(Sondage sondage);
+    void assignQuestion(Long id, List<Long>questionIds);
     List<Sondage> findAll();
     Optional<Sondage> findById(Long id);
     List<Sondage> findByCreationDate(LocalDateTime date);

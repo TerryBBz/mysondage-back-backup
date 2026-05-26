@@ -1,6 +1,8 @@
 package com.terrybouleau.mysondage_back.service;
 
+import com.terrybouleau.mysondage_back.model.Question;
 import com.terrybouleau.mysondage_back.model.Sondage;
+import com.terrybouleau.mysondage_back.repository.QuestionRepository;
 import com.terrybouleau.mysondage_back.repository.SondageRepository;
 import org.springframework.stereotype.Service;
 
@@ -11,8 +13,10 @@ import java.util.Optional;
 @Service
 public class SondageServiceImpl implements SondageService {
     private final SondageRepository sondageRepository;
-    public SondageServiceImpl(SondageRepository sondageRepository) {
+    private final QuestionRepository questionRepository;
+    public SondageServiceImpl(SondageRepository sondageRepository, QuestionRepository questionRepository, QuestionRepository questionRepository1) {
         this.sondageRepository = sondageRepository;
+        this.questionRepository = questionRepository1;
     }
 
     @Override
@@ -28,6 +32,17 @@ public class SondageServiceImpl implements SondageService {
     @Override
     public void update(Sondage sondage) {
         sondageRepository.save(sondage);
+    }
+
+    @Override
+    public void assignQuestion(Long id, List<Long> questionIds) {
+        Optional<Sondage> optionalSondage = sondageRepository.findById(id);
+        if (optionalSondage.isPresent()) {
+            Sondage sondage = optionalSondage.get();
+            List<Question> questions = questionRepository.findAllById(questionIds);
+            sondage.setQuestions(questions);
+            sondageRepository.save(sondage);
+        }
     }
 
     @Override
