@@ -15,4 +15,5 @@ public interface SondageService {
     List<Sondage> findAll();
     Optional<Sondage> findById(Long id);
     List<Sondage> findByCreationDate(LocalDateTime date);
+    List<Sondage> findByAssignedUser(String name);
 }

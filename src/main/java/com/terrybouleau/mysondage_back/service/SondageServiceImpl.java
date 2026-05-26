@@ -74,4 +74,11 @@ public class SondageServiceImpl implements SondageService {
     public List<Sondage> findByCreationDate(LocalDateTime date) {
         return sondageRepository.findByCreationDate(date);
     }
+
+    @Override
+    public List<Sondage> findByAssignedUser(String email) {
+        User user = userRepository.findByEmail(email).orElseThrow();
+        return sondageRepository.findByAssignedUsersContaining(user);
+    }
+
 }
