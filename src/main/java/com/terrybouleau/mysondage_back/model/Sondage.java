@@ -3,6 +3,7 @@ package com.terrybouleau.mysondage_back.model;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -17,6 +18,22 @@ public class Sondage {
     private User creator;
     private LocalDateTime creationDate;
     private LocalDateTime endDate;
+    @ManyToMany
+    @JoinTable(
+            name = "sondage_user",
+            joinColumns = @JoinColumn(name = "sondage_id"),
+            inverseJoinColumns = @JoinColumn(name = "user_id")
+    )
+    private List<User> assignedUsers = new ArrayList<>();
+
+    public List<User> getAssignedUsers() {
+        return assignedUsers;
+    }
+
+    public void setAssignedUsers(List<User> assignedUsers) {
+        this.assignedUsers = assignedUsers;
+    }
+
     @ManyToMany
     private List<Question> questions;
 
