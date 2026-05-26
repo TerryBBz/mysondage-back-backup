@@ -1,9 +1,12 @@
 package com.terrybouleau.mysondage_back.controller;
 
 import com.terrybouleau.mysondage_back.model.Sondage;
+import com.terrybouleau.mysondage_back.model.User;
 import com.terrybouleau.mysondage_back.service.SondageService;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
+import java.security.Principal;
 import java.util.List;
 import java.util.Optional;
 
@@ -50,6 +53,12 @@ public class SondageController {
     @PutMapping("/{id}/users")
     public void assignUsers(@PathVariable Long id, @RequestBody List<Long> userIds) {
         service.assignUsers(id, userIds);
+    }
+
+    @GetMapping("/me")
+    public List<Sondage> getMySondages(Authentication authentication) {
+        User user = (User) authentication.getPrincipal();
+        return service.findByAssignedUser(user.getEmail());
     }
 
 }

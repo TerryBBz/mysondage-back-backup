@@ -2,7 +2,9 @@ package com.terrybouleau.mysondage_back.controller;
 
 import com.terrybouleau.mysondage_back.model.Response;
 import com.terrybouleau.mysondage_back.model.Sondage;
+import com.terrybouleau.mysondage_back.model.User;
 import com.terrybouleau.mysondage_back.service.ResponseService;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -31,4 +33,11 @@ public class ResponseController {
     public void deleteSondage(@PathVariable Long id) {
         responseService.delete(responseService.findById(id));
    }
+
+    @PostMapping
+    public void create(@RequestBody Response response, Authentication authentication) {
+        User user = (User) authentication.getPrincipal();
+        response.setUser(user);
+        responseService.create(response);
+    }
 }
