@@ -47,5 +47,9 @@ public class SondageController {
         service.assignQuestion(id, questionIds);
     }
 
+    @PutMapping("/{id}/users")
+    public void assignUsers(@PathVariable Long id, @RequestBody List<Long> userIds) {
+        service.assignUsers(id, userIds);
+    }
 
 }
