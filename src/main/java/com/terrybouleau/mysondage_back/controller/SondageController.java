@@ -41,4 +41,11 @@ public class SondageController {
     public void delete(@PathVariable Long id) {
         service.delete(service.findById(id).get());
     }
+
+    @PutMapping("/{id}/questions")
+    public void assignQuestions(@PathVariable Long id, @RequestBody List<Long> questionIds) {
+        service.assignQuestion(id, questionIds);
+    }
+
+
 }
