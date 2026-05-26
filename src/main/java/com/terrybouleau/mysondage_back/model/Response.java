@@ -3,6 +3,9 @@ package com.terrybouleau.mysondage_back.model;
 import jakarta.persistence.*;
 
 @Entity
+@Table(uniqueConstraints = {
+        @UniqueConstraint(columnNames = {"user_id", "question_id"})
+})
 public class Response {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
