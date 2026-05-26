@@ -1,0 +1,3 @@
+INSERT IGNORE INTO role (id, name) VALUES (1, 'USER');
+INSERT IGNORE INTO role (id, name) VALUES (2, 'MANAGER');
+INSERT IGNORE INTO role (id, name) VALUES (3, 'ADMIN');
