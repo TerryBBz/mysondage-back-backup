@@ -34,6 +34,10 @@ public class Sondage {
         this.assignedUsers = assignedUsers;
     }
 
+    @ManyToOne
+    @JoinColumn(name = "category_id")
+    private Category category;
+
     @ManyToMany
     private List<Question> questions;
 
@@ -102,6 +106,14 @@ public class Sondage {
 
     public void setEndDate(LocalDateTime endDate) {
         this.endDate = endDate;
+    }
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public void setCategory(Category category) {
+        this.category = category;
     }
 
     public List<Question> getQuestions() {
