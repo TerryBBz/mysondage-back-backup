@@ -1,6 +1,8 @@
 package com.terrybouleau.mysondage_back.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -11,7 +13,11 @@ public class Sondage {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @NotBlank(message = "Le titre est obligatoire")
+    @Size(min = 3, max = 100, message = "Le titre doit faire entre 3 et 100 caractères")
     private String title;
+
+    @Size(max = 500, message = "La description ne peut pas dépasser 500 caractères")
     private String description;
     @ManyToOne
     @JoinColumn(name = "creator_id")
@@ -39,6 +45,11 @@ public class Sondage {
     private Category category;
 
     @ManyToMany
+    @JoinTable(
+            name = "sondage_questions",
+            joinColumns = @JoinColumn(name = "sondage_id"),
+            inverseJoinColumns = @JoinColumn(name = "questions_id")
+    )
     private List<Question> questions;
 
     // CONSTRUCTORS

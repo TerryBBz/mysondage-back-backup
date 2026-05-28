@@ -8,6 +8,7 @@ import com.terrybouleau.mysondage_back.model.User;
 import com.terrybouleau.mysondage_back.repository.RoleRepository;
 import com.terrybouleau.mysondage_back.service.JwtService;
 import com.terrybouleau.mysondage_back.service.UserService;
+import jakarta.validation.Valid;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
@@ -41,7 +42,7 @@ public class AuthController {
 
 
         @PostMapping("/register")
-    public AuthResponse register(@RequestBody RegisterRequest request) {
+    public AuthResponse register(@Valid @RequestBody RegisterRequest request) {
         User user = new User(
                 request.getFirstName(),
                 request.getLastName(),

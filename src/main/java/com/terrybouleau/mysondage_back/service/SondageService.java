@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface SondageService {
-    void create(Sondage sondage);
+    Sondage create(Sondage sondage);
     void delete(Sondage sondage);
     void update(Sondage sondage);
     void assignQuestion(Long id, List<Long>questionIds);

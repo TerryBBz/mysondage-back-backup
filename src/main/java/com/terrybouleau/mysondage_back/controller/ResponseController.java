@@ -8,6 +8,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.stream.Collectors;
 import java.util.Optional;
 
 @RestController
@@ -33,6 +34,15 @@ public class ResponseController {
     public void deleteSondage(@PathVariable Long id) {
         responseService.delete(responseService.findById(id));
    }
+
+    @GetMapping("/me/answered")
+    public List<Long> getAnsweredSondageIds(Authentication authentication) {
+        User user = (User) authentication.getPrincipal();
+        return responseService.findByUser(user).stream()
+                .map(r -> r.getSondage().getId())
+                .distinct()
+                .collect(Collectors.toList());
+    }
 
     @PostMapping
     public void create(@RequestBody Response response, Authentication authentication) {

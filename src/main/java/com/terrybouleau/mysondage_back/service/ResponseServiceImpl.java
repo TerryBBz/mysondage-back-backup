@@ -4,6 +4,7 @@ import com.terrybouleau.mysondage_back.model.Response;
 import com.terrybouleau.mysondage_back.model.Sondage;
 import com.terrybouleau.mysondage_back.model.User;
 import com.terrybouleau.mysondage_back.repository.ResponseRepository;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -28,7 +29,8 @@ public class ResponseServiceImpl implements ResponseService {
 
     @Override
     public Response findById(Long id) {
-        return responseRepository.findById(id).orElse(null);
+        return responseRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Réponse introuvable (id=" + id + ")"));
     }
 
     @Override

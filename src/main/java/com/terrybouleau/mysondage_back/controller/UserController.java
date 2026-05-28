@@ -2,6 +2,7 @@ package com.terrybouleau.mysondage_back.controller;
 
 import com.terrybouleau.mysondage_back.model.User;
 import com.terrybouleau.mysondage_back.service.UserService;
+import jakarta.validation.Valid;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
@@ -32,7 +33,7 @@ public class UserController {
     }
 
     @PutMapping("/me")
-    public void updateMe(@RequestBody User body, Authentication authentication) {
+    public void updateMe(@Valid @RequestBody User body, Authentication authentication) {
         User current = (User) authentication.getPrincipal();
         body.setId(current.getId());
         if (body.getPassword() == null || body.getPassword().isBlank()) {

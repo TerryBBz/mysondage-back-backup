@@ -3,6 +3,7 @@ package com.terrybouleau.mysondage_back.controller;
 
 import com.terrybouleau.mysondage_back.model.Question;
 import com.terrybouleau.mysondage_back.service.QuestionService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -26,12 +27,12 @@ public class QuestionController {
     }
 
     @PostMapping
-    public void create(@RequestBody Question question) {
-         questionService.create(question);
-   }
+    public void create(@Valid @RequestBody Question question) {
+        questionService.create(question);
+    }
 
     @PutMapping("/{id}")
-    public void update(@PathVariable Long id, @RequestBody Question question) {
+    public void update(@PathVariable Long id, @Valid @RequestBody Question question) {
         questionService.update(question);
     }
 

@@ -3,6 +3,7 @@ package com.terrybouleau.mysondage_back.controller;
 import com.terrybouleau.mysondage_back.model.Sondage;
 import com.terrybouleau.mysondage_back.model.User;
 import com.terrybouleau.mysondage_back.service.SondageService;
+import jakarta.validation.Valid;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
@@ -31,12 +32,12 @@ public class SondageController {
     }
 
     @PostMapping
-    public void create(@RequestBody Sondage sondage) {
-        service.create(sondage);
+    public Sondage create(@Valid @RequestBody Sondage sondage) {
+        return service.create(sondage);
     }
 
     @PutMapping("/{id}")
-    public void update(@PathVariable Long id, @RequestBody Sondage sondage) {
+    public void update(@PathVariable Long id, @Valid @RequestBody Sondage sondage) {
         service.update(sondage);
     }
 

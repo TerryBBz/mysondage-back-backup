@@ -1,26 +1,26 @@
 package com.terrybouleau.mysondage_back.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 @Entity
 public class Question {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @NotBlank(message = "Le contenu est obligatoire")
+    @Size(min = 5, max = 200, message = "La question doit faire entre 5 et 200 caractères")
     private String content;
-    @Enumerated(EnumType.STRING)
-    @ManyToOne(fetch = FetchType.LAZY)
-    private Category category;
 
     // CONSTRUCTORS
 
     public Question() {
     }
 
-    public Question(Long id, String content, Category category) {
+    public Question(Long id, String content) {
         this.id = id;
         this.content = content;
-        this.category = category;
     }
 
     // GETTERS AND SETTERS
@@ -39,13 +39,5 @@ public class Question {
 
     public void setContent(String content) {
         this.content = content;
-    }
-
-    public Category getCategory() {
-        return category;
-    }
-
-    public void setCategory(Category category) {
-        this.category = category;
     }
 }

@@ -8,6 +8,7 @@ import com.terrybouleau.mysondage_back.repository.SondageRepository;
 import com.terrybouleau.mysondage_back.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
+import jakarta.persistence.EntityNotFoundException;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -24,8 +25,8 @@ public class SondageServiceImpl implements SondageService {
     }
 
     @Override
-    public void create(Sondage sondage) {
-        sondageRepository.save(sondage);
+    public Sondage create(Sondage sondage) {
+        return sondageRepository.save(sondage);
     }
 
     @Override
@@ -40,24 +41,18 @@ public class SondageServiceImpl implements SondageService {
 
     @Override
     public void assignQuestion(Long id, List<Long> questionIds) {
-        Optional<Sondage> optionalSondage = sondageRepository.findById(id);
-        if (optionalSondage.isPresent()) {
-            Sondage sondage = optionalSondage.get();
-            List<Question> questions = questionRepository.findAllById(questionIds);
-            sondage.setQuestions(questions);
-            sondageRepository.save(sondage);
-        }
+        Sondage sondage = sondageRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Sondage introuvable (id=" + id + ")"));
+        sondage.setQuestions(questionRepository.findAllById(questionIds));
+        sondageRepository.save(sondage);
     }
 
     @Override
     public void assignUsers(Long id, List<Long> userIds) {
-        Optional<Sondage> optionalSondage = sondageRepository.findById(id);
-        if (optionalSondage.isPresent()) {
-            Sondage sondage = optionalSondage.get();
-            List<User> users = userRepository.findAllById(userIds);
-            sondage.setAssignedUsers(users);
-            sondageRepository.save(sondage);
-        }
+        Sondage sondage = sondageRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Sondage introuvable (id=" + id + ")"));
+        sondage.setAssignedUsers(userRepository.findAllById(userIds));
+        sondageRepository.save(sondage);
     }
 
     @Override
@@ -67,7 +62,8 @@ public class SondageServiceImpl implements SondageService {
 
     @Override
     public Optional<Sondage> findById(Long id) {
-        return sondageRepository.findById(id);
+        return Optional.of(sondageRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Sondage introuvable (id=" + id + ")")));
     }
 
     @Override
