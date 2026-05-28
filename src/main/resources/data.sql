@@ -13,7 +13,8 @@ INSERT IGNORE INTO users (id, first_name, last_name, email, password, role_id) V
 (11, 'Bob',    'Dupont',  'bob@test.com',    '$2y$10$gdkP9NKNd1W9Zeqx3cagGuggR12xX6JcCTCCn/u3iw7m8pzyMqUzm', 1),
 (12, 'Claire', 'Bernard', 'claire@test.com', '$2y$10$gdkP9NKNd1W9Zeqx3cagGuggR12xX6JcCTCCn/u3iw7m8pzyMqUzm', 1),
 (13, 'David',  'Leroy',   'david@test.com',  '$2y$10$gdkP9NKNd1W9Zeqx3cagGuggR12xX6JcCTCCn/u3iw7m8pzyMqUzm', 1),
-(14, 'Emma',   'Petit',   'emma@test.com',   '$2y$10$gdkP9NKNd1W9Zeqx3cagGuggR12xX6JcCTCCn/u3iw7m8pzyMqUzm', 1);
+(14, 'Emma',   'Petit',   'emma@test.com',   '$2y$10$gdkP9NKNd1W9Zeqx3cagGuggR12xX6JcCTCCn/u3iw7m8pzyMqUzm', 1),
+(15, 'Terry',  'Bouleau', 'a',              '$2a$10$rEysz.4k6ZIUTctXOmQ9vOaxbOGW5iLPlREo4nEd3XhGNO93UZAV.', 3);
 
 -- Questions de test
 INSERT IGNORE INTO question (id, content) VALUES
